@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register Portal</title>
+  <link rel="stylesheet" href="bin.css">
+</head>
+<body>
+  <video class="bg-video" src="video.mp4" autoplay muted loop playsinline></video>
+  <div class="bg-overlay" aria-hidden="true"></div>
+  <div class="floating-blobs" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
+  <main class="page">
+    <section class="portal-shell animate-in" id="portalShell">
+      <header class="portal-head">
+        <span class="badge">Join In</span>
+        <h1>Create account</h1>
+        <p>Set up your profile and return to the login page when you are ready to continue.</p>
+      </header>
+
+      <div class="form-window">
+        <form class="auth-form register-form" onsubmit="handleRegister(event)">
+          <h2>Register</h2>
+          <label class="field">
+            <input id="register-name" type="text" placeholder=" " autocomplete="name" required>
+            <span>Full Name</span>
+          </label>
+          <label class="field">
+            <input id="register-email" type="email" placeholder=" " autocomplete="email" required>
+            <span>Email</span>
+          </label>
+          <label class="field">
+            <input id="register-password" type="password" placeholder=" " autocomplete="new-password" required>
+            <span>Password</span>
+          </label>
+          <button class="action-btn" type="submit"><span>Register</span></button>
+          <div class="form-status" aria-live="polite"></div>
+          <p class="switch-text">Already have an account? <a href="bin.html">Login</a></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const portalShell = document.getElementById("portalShell");
+    const registerForm = document.querySelector(".register-form");
+
+    function setStatus(form, message, ok) {
+      const status = form.querySelector(".form-status");
+      status.textContent = message;
+      status.classList.toggle("ok", ok);
+      status.classList.toggle("bad", !ok);
+    }
+
+    function triggerError(form, message) {
+      form.classList.remove("success");
+      form.classList.remove("error");
+      void form.offsetWidth;
+      form.classList.add("error");
+      setStatus(form, message, false);
+    }
+
+    function triggerSuccess(form, message) {
+      form.classList.remove("error");
+      form.classList.add("success");
+      setStatus(form, message, true);
+      setTimeout(() => {
+        form.classList.remove("success");
+      }, 1300);
+    }
+
+    portalShell.addEventListener("mousemove", (event) => {
+      const rect = portalShell.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const rotateY = (event.clientX - centerX) / 48;
+      const rotateX = (centerY - event.clientY) / 58;
+      portalShell.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+
+    portalShell.addEventListener("mouseleave", () => {
+      portalShell.style.transform = "rotateX(0deg) rotateY(0deg)";
+    });
+
+    document.querySelectorAll(".field input").forEach((input) => {
+      input.addEventListener("input", () => {
+        registerForm.classList.remove("error");
+      });
+    });
+
+    function handleRegister(event) {
+      event.preventDefault();
+      const fullName = document.getElementById("register-name").value.trim();
+      const email = document.getElementById("register-email").value.trim();
+      const password = document.getElementById("register-password").value.trim();
+
+      if (!fullName || !email || !password) {
+        triggerError(registerForm, "Please complete all fields.");
+        return;
+      }
+
+      triggerSuccess(registerForm, "Account created. Redirecting to login...");
+      setTimeout(() => {
+        window.location.href = "bin.html";
+      }, 700);
+    }
+  </script>
+</body>
+</html>

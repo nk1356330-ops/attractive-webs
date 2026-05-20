@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Form</title>
+    <style>
+        .form-box input,
+        .form-box select,
+        .form-box textarea,
+        .form-box button {
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, background 0.2s ease;
+        }
+
+        .form-box input:hover,
+        .form-box select:hover,
+        .form-box textarea:hover,
+        .form-box button:hover,
+        .form-box input:focus-visible,
+        .form-box select:focus-visible,
+        .form-box textarea:focus-visible,
+        .form-box button:focus-visible,
+        .form-box input:active,
+        .form-box select:active,
+        .form-box textarea:active,
+        .form-box button:active {
+            border-color: #2a5298;
+            box-shadow: 0 0 0 2px rgba(42, 82, 152, 0.25);
+            transform: translateY(-1px);
+            outline: none;
+        }
+    </style>
+
+<!-- <link rel="stylesheet" href="external.css"> -->
+</head>
+
+<body>
+
+    <div class="form-box">
+
+        <h1><center>LOGIN PORTAL</center></h1>
+
+        <form action="/Task5.html">
+
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="name"
+                   placeholder="Enter your name" required><br><br>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" required><br><br>
+
+            <label>Phone:</label><br>
+            <input type="tel" name="phone"><br><br>
+            <input type="radio" name="gender" value="male">
+            <label for="male">Male</label><br>
+            <input type="radio" name="gender1" value="female">
+            <label for="female">Female</label><br><br>
+            <input type="checkbox" name="do you like web technology " value="yes">
+            <label for="do you like web technology ">Do you like web technology?</label></label><br><br>
+            <input type="checkbox" name="NO, I donot like web technology" value="yes">
+            <label for="NO, I donot like web technology">NO,I dont like web technology</label><br><br>
+            <select name="subject">
+                <option value="">-- Select subject--</option>
+                <option value="mum">Java</option>
+                <option value="del">Python</option>
+            </select><br><br>
+
+            <textarea rows="4" placeholder="Your message"></textarea><br><br>
+
+            <button type="submit">Submit</button>
+            <button type="reset">Clear</button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Portal</title>
+  <link rel="stylesheet" href="bin.css">
+</head>
+<body>
+  <video class="bg-video" src="video.mp4" autoplay muted loop playsinline></video>
+  <div class="bg-overlay" aria-hidden="true"></div>
+  <div class="floating-blobs" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
+  <main class="page">
+    <section class="portal-shell animate-in" id="portalShell">
+      <header class="portal-head">
+        <span class="badge">Welcome Back</span>
+        <h1>Sign in first</h1>
+        <p>Open the login portal to continue. New users can jump to the register page from here.</p>
+      </header>
+
+      <div class="form-window">
+        <form class="auth-form login-form" onsubmit="handleLogin(event)">
+          <h2>Login</h2>
+          <label class="field">
+            <input id="login-email" type="email" placeholder=" " autocomplete="email" required>
+            <span>Email</span>
+          </label>
+          <label class="field">
+            <input id="login-password" type="password" placeholder=" " autocomplete="current-password" required>
+            <span>Password</span>
+          </label>
+          <button class="action-btn" type="submit"><span>Login</span></button>
+          <div class="form-status" aria-live="polite"></div>
+          <p class="switch-text">New here? <a href="register.html">Register</a></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const portalShell = document.getElementById("portalShell");
+    const loginForm = document.querySelector(".login-form");
+
+    function setStatus(form, message, ok) {
+      const status = form.querySelector(".form-status");
+      status.textContent = message;
+      status.classList.toggle("ok", ok);
+      status.classList.toggle("bad", !ok);
+    }
+
+    function triggerError(form, message) {
+      form.classList.remove("success");
+      form.classList.remove("error");
+      void form.offsetWidth;
+      form.classList.add("error");
+      setStatus(form, message, false);
+    }
+
+    function triggerSuccess(form, message) {
+      form.classList.remove("error");
+      form.classList.add("success");
+      setStatus(form, message, true);
+      setTimeout(() => {
+        form.classList.remove("success");
+      }, 1300);
+    }
+
+    portalShell.addEventListener("mousemove", (event) => {
+      const rect = portalShell.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const rotateY = (event.clientX - centerX) / 48;
+      const rotateX = (centerY - event.clientY) / 58;
+      portalShell.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+
+    portalShell.addEventListener("mouseleave", () => {
+      portalShell.style.transform = "rotateX(0deg) rotateY(0deg)";
+    });
+
+    document.querySelectorAll(".field input").forEach((input) => {
+      input.addEventListener("input", () => {
+        loginForm.classList.remove("error");
+      });
+    });
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const email = document.getElementById("login-email").value.trim();
+      const password = document.getElementById("login-password").value.trim();
+
+      if (!email || !password) {
+        triggerError(loginForm, "Please enter both email and password.");
+        return;
+      }
+
+      triggerSuccess(loginForm, "Login successful. Redirecting...");
+      setTimeout(() => {
+        window.location.href = "dashboard.html";
+      }, 700);
+    }
+  </script>
+</body>
+</html>

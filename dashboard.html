@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+  <video class="bg-video" src="video.mp4" autoplay muted loop playsinline></video>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <div class="dashboard-shell">
+    <header class="navbar glass">
+      <h1>Dashboard</h1>
+      <button class="admin" type="button">Admin &#9660;</button>
+    </header>
+
+    <div class="container">
+      <aside class="sidebar glass">
+        <h2>Menu</h2>
+        <ul>
+          <li class="active"><a href="overview.html">Overview</a></li>
+          <li><a href="https://stellular-dolphin-3eacdb.netlify.app" target="_blank" rel="noopener noreferrer">Students</a></li>
+          <li><a href="#">Courses</a></li>
+          <li><a href="#">Reports</a></li>
+          <li><a href="#">Settings</a></li>
+        </ul>
+      </aside>
+
+      <main class="main">
+        <section class="cards">
+          <article class="card glass">
+            <h3>Students</h3>
+            <p>248</p>
+          </article>
+
+          <article class="card glass">
+            <h3>Courses</h3>
+            <p>12</p>
+          </article>
+
+          <article class="card glass">
+            <h3>Pass Rate</h3>
+            <p>94%</p>
+          </article>
+        </section>
+
+        <section class="analysis glass">
+          <div class="analysis-head">
+            <div>
+              <p class="eyebrow">Wave Report</p>
+              <h2>Performance Analysis</h2>
+            </div>
+            <span class="analysis-pill">Live Graph</span>
+          </div>
+
+          <p class="analysis-copy">
+            Weekly activity now flows as layered waves so dashboard insights stay active and easy to scan.
+          </p>
+
+          <div class="analysis-graph" role="img" aria-label="Animated performance analysis graph with layered waves across the week">
+            <div class="graph-grid" aria-hidden="true"></div>
+            <div class="graph-glow" aria-hidden="true"></div>
+
+            <svg class="wave-chart" viewBox="0 0 520 280" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="dashWaveFillOne" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#89f0ff" stop-opacity="0.75"></stop>
+                  <stop offset="100%" stop-color="#89f0ff" stop-opacity="0.04"></stop>
+                </linearGradient>
+                <linearGradient id="dashWaveFillTwo" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#66d2ff" stop-opacity="0.62"></stop>
+                  <stop offset="100%" stop-color="#66d2ff" stop-opacity="0.03"></stop>
+                </linearGradient>
+                <linearGradient id="dashWaveFillThree" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#e8f8ff" stop-opacity="0.48"></stop>
+                  <stop offset="100%" stop-color="#e8f8ff" stop-opacity="0.02"></stop>
+                </linearGradient>
+              </defs>
+
+              <g class="wave-group wave-group-one">
+                <path class="wave-area wave-area-one" d="M0 184 C42 156 82 214 124 184 S208 138 250 170 S336 222 376 182 S456 126 520 160 L520 280 L0 280 Z"></path>
+                <path class="wave-line wave-line-one" d="M0 184 C42 156 82 214 124 184 S208 138 250 170 S336 222 376 182 S456 126 520 160"></path>
+                <circle class="wave-dot wave-dot-one" cx="124" cy="184" r="5"></circle>
+              </g>
+
+              <g class="wave-group wave-group-two">
+                <path class="wave-area wave-area-two" d="M0 210 C44 198 88 150 132 166 S220 214 264 196 S350 132 394 150 S470 206 520 188 L520 280 L0 280 Z"></path>
+                <path class="wave-line wave-line-two" d="M0 210 C44 198 88 150 132 166 S220 214 264 196 S350 132 394 150 S470 206 520 188"></path>
+                <circle class="wave-dot wave-dot-two" cx="264" cy="196" r="5"></circle>
+              </g>
+
+              <g class="wave-group wave-group-three">
+                <path class="wave-area wave-area-three" d="M0 228 C48 180 96 238 144 206 S236 160 284 186 S378 244 426 210 S488 168 520 176 L520 280 L0 280 Z"></path>
+                <path class="wave-line wave-line-three" d="M0 228 C48 180 96 238 144 206 S236 160 284 186 S378 244 426 210 S488 168 520 176"></path>
+                <circle class="wave-dot wave-dot-three" cx="426" cy="210" r="5"></circle>
+              </g>
+            </svg>
+
+            <div class="graph-axis">
+              <span>Mon</span>
+              <span>Tue</span>
+              <span>Wed</span>
+              <span>Thu</span>
+              <span>Fri</span>
+              <span>Sat</span>
+              <span>Sun</span>
+            </div>
+          </div>
+
+          <div class="analysis-stats">
+            <div class="metric">
+              <strong>86%</strong>
+              <span>Peak focus</span>
+              <small>Best flow on Friday</small>
+            </div>
+            <div class="metric">
+              <strong>+12%</strong>
+              <span>Momentum gain</span>
+              <small>Stronger midweek rise</small>
+            </div>
+            <div class="metric">
+              <strong>7.4/10</strong>
+              <span>Wave balance</span>
+              <small>Stable finish through Sunday</small>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
